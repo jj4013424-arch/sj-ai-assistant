@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S.J AI Technologies</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#0b1020;
+ color:white;
+}
+header{
+ height:65px;
+ padding:15px 20px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid #26304a;
+}
+.logo{font-size:23px;font-weight:bold;color:#8b9cff}
+.logo span{color:white}
+main{
+ max-width:750px;
+ margin:auto;
+ padding:25px 16px;
+}
+.hero{text-align:center;margin:35px 0}
+.hero h1{font-size:36px;margin:10px}
+.hero p{color:#aab4d0;line-height:1.6}
+.tag{
+ display:inline-block;
+ background:#1c2850;
+ color:#b6c4ff;
+ padding:8px 15px;
+ border-radius:20px;
+ font-size:12px;
+}
+.chat{
+ background:#121b32;
+ border:1px solid #293657;
+ border-radius:18px;
+ padding:15px;
+ min-height:300px;
+}
+#messages{
+ height:300px;
+ overflow-y:auto;
+ display:flex;
+ flex-direction:column;
+ gap:12px;
+}
+.msg{
+ padding:12px 15px;
+ border-radius:13px;
+ max-width:85%;
+ line-height:1.5;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+.user{
+ align-self:flex-end;
+ background:#5369dc;
+}
+.bot{
+ align-self:flex-start;
+ background:#263451;
+}
+.input-area{
+ display:flex;
+ gap:8px;
+ margin-top:15px;
+}
+input{
+ flex:1;
+ min-width:0;
+ background:#0b1020;
+ border:1px solid #405071;
+ border-radius:12px;
+ padding:14px;
+ color:white;
+ outline:none;
+}
+button{
+ border:0;
+ border-radius:12px;
+ padding:13px 18px;
+ background:#687cf5;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:disabled{opacity:.5}
+.features{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+ margin-top:20px;
+}
+.feature{
+ background:#121b32;
+ border:1px solid #293657;
+ border-radius:13px;
+ padding:15px;
+}
+.feature p{font-size:13px;color:#aab4d0}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#8290af;
+ font-size:12px;
+}
+small{color:#aab4d0}
+@media(max-width:420px){
+ .hero h1{font-size:29px}
+ .input-area button{padding:12px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">S.J <span>AI</span></div>
+ <small>GLOBAL AI ASSISTANT</small>
+</header>
+
+<main>
+ <section class="hero">
+  <span class="tag">WELCOME TO THE FUTURE</span>
+  <h1>Meet S.J AI ✨</h1>
+  <p>Your Ideas. Our Intelligence.<br>
+  One AI Assistant for Everyone.</p>
+ </section>
+
+ <section class="chat">
+  <div id="messages">
+   <div class="msg bot">
+    Hello! Welcome to S.J AI.
+    I am your AI assistant.
+    How can I help you today?
+   </div>
+  </div>
+  <div class="input-area">
+   <input id="question"
+    type="text"
+    placeholder="Ask anything..."
+    autocomplete="off">
+   <button id="send" onclick="sendMessage()">Send</button>
+  </div>
+  <p><small id="status">S.J AI Interface – AI connection pending.</small></p>
+ </section>
+
+ <section class="features">
+  <div class="feature">
+   <h3>🌍 Global AI</h3>
+   <p>Designed for worldwide users.</p>
+  </div>
+  <div class="feature">
+   <h3>💬 Smart Chat</h3>
+   <p>Simple conversational interface.</p>
+  </div>
+  <div class="feature">
+   <h3>📚 Education</h3>
+   <p>Learning and knowledge assistance.</p>
+  </div>
+  <div class="feature">
+   <h3>⚡ AI Technology</h3>
+   <p>Built for intelligent experiences.</p>
+  </div>
+ </section>
+</main>
+
+<footer>
+ © 2026 S.J AI Technologies<br>
+ Founded by J. JEGAN
+</footer>
+
+<script>
+const input=document.getElementById("question");
+const messages=document.getElementById("messages");
+
+function addMessage(text,type){
+ const div=document.createElement("div");
+ div.className="msg "+type;
+ div.textContent=text;
+ messages.appendChild(div);
+ messages.scrollTop=messages.scrollHeight;
+}
+
+function sendMessage(){
+ const text=input.value.trim();
+ if(!text)return;
+
+ addMessage(text,"user");
+ input.value="";
+
+ addMessage(
+  "Thank you for trying S.J AI! Our AI engine is not connected yet. The next development step is connecting Gemini and OpenAI securely.",
+  "bot"
+ );
+}
+
+input.addEventListener("keydown",function(e){
+ if(e.key==="Enter")sendMessage();
+});
+</script>
+
+</body>
+</html>
